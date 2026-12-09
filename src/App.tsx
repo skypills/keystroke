@@ -6,7 +6,7 @@ import { getRandomWords } from './lib/typing/words'
 
 
 function App() {
-  const [settings, setSettings] = useState({ mode: 'words', timeSec: 30 });
+  const [settings, setSettings] = useState({ mode: 'words', timeSec: 30, wordLanguage: 'english' });
   const [target, setTarget] = useState(() => getRandomWords(25));
   const [typed, setTyped] = useState('');
   const inputRef = useRef<HTMLInputElement>(null)
@@ -18,31 +18,43 @@ function App() {
   }
 
   return (
-    <>
-      <div className="btns">
-        <button onClick={() => setSettings({ ...settings, mode: 'time' })} className={`btn ${settings.mode === 'time' ? 'is-active' : ''}`}>Time</button>
-        <button onClick={() => setSettings({ ...settings, mode: 'words' })} className={`btn ${settings.mode === 'words' ? 'is-active' : ''}`}>Words</button>
+    <div className="App">
+      <div className="mods-container">
+        <button onClick={() => setSettings({ ...settings, mode: 'time' })} className={`mode ${settings.mode === 'time' ? 'is-active' : ''}`}>Time</button>
+        <button onClick={() => setSettings({ ...settings, mode: 'words' })} className={`mode ${settings.mode === 'words' ? 'is-active' : ''}`}>Words</button>
       </div>
 
       {settings.mode === 'time' && (
-        <div className="btns">
-          <button onClick={() => setSettings({ ...settings, timeSec: 15 })} className={`btn ${settings.timeSec === 15 ? 'is-active' : ''}`}>15s</button>
-          <button onClick={() => setSettings({ ...settings, timeSec: 30 })} className={`btn ${settings.timeSec === 30 ? 'is-active' : ''}`}>30s</button>
-          <button onClick={() => setSettings({ ...settings, timeSec: 60 })} className={`btn ${settings.timeSec === 60 ? 'is-active' : ''}`}>60s</button>
+        <div className="mods-container">
+          <button onClick={() => setSettings({ ...settings, timeSec: 15 })} className={`mode ${settings.timeSec === 15 ? 'is-active' : ''}`}>15s</button>
+          <button onClick={() => setSettings({ ...settings, timeSec: 30 })} className={`mode ${settings.timeSec === 30 ? 'is-active' : ''}`}>30s</button>
+          <button onClick={() => setSettings({ ...settings, timeSec: 60 })} className={`mode ${settings.timeSec === 60 ? 'is-active' : ''}`}>60s</button>
         </div>
       )}
 
-      <button onClick={restart}>restart</button>
+      {settings.mode === 'words' && (
+        <div className="mods-container">
+          <button onClick={() => setSettings({ ...settings, wordLanguage: 'english' })} className={`mode ${settings.wordLanguage === 'english' ? 'is-active' : ''}`}>English</button>
+          <button onClick={() => setSettings({ ...settings, wordLanguage: 'russian' })} className={`mode ${settings.wordLanguage === 'russian' ? 'is-active' : ''}`}>Russian</button>
+          <button onClick={() => setSettings({ ...settings, wordLanguage: 'code' })} className={`mode ${settings.wordLanguage === 'code' ? 'is-active' : ''}`}>Code</button>
+        </div>
+      )}
 
-      <TextDisplay target={target} typed={typed} />
+      <div className='textDisplay-container'>
+        <TextDisplay target={target} typed={typed} />
+      </div>
+
       <input
         ref={inputRef}
+        autoFocus
+        onBlur={() => requestAnimationFrame(() => inputRef.current?.focus())}
         value={typed}
         onChange={(e) => setTyped(e.target.value)}
-        autoFocus
         className='typing-input'
       />
-    </>
+
+      <button onClick={restart} className="mode">restart</button>
+    </div>
 )
 }
 
