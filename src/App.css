@@ -16,3 +16,6 @@
   background-color: white;
   color: black;
 }
+
+.correct { color: green; }
+.incorrect { color: red; }
