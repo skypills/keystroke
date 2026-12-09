@@ -19,3 +19,10 @@
 
 .correct { color: green; }
 .incorrect { color: red; }
+
+.typing-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}

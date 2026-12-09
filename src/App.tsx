@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useRef } from 'react'
 import './App.css'
 import { TextDisplay } from './components/TextDisplay'
 import { getRandomWords } from './lib/typing/words'
@@ -8,6 +9,13 @@ function App() {
   const [settings, setSettings] = useState({ mode: 'words', timeSec: 30 });
   const [target, setTarget] = useState(() => getRandomWords(25));
   const [typed, setTyped] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  function restart() {
+    setTyped('');
+    setTarget(getRandomWords(25));
+    inputRef.current?.focus();
+  }
 
   return (
     <>
@@ -24,11 +32,15 @@ function App() {
         </div>
       )}
 
+      <button onClick={restart}>restart</button>
+
       <TextDisplay target={target} typed={typed} />
       <input
+        ref={inputRef}
         value={typed}
         onChange={(e) => setTyped(e.target.value)}
         autoFocus
+        className='typing-input'
       />
     </>
 )
