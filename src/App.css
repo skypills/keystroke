@@ -46,3 +46,10 @@
   width: 1px;
   height: 1px;
 }
+
+.counters {
+  display: flex;
+  gap: 20px;
+  color: white;
+  justify-content: center;
+}
