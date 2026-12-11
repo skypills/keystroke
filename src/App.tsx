@@ -2,15 +2,23 @@ import { useState } from 'react'
 import { useRef } from 'react'
 import './App.css'
 import { TextDisplay } from './components/TextDisplay'
-import { getRandomWords } from './lib/typing/words'
-import { countCorrect } from './lib/stats'
-import { computeWpm } from './lib/stats'
-import { computeAccuracy } from './lib/stats'
-
+import { getRandomText, type TextLanguage } from './lib/typing/text'
+import { countCorrect, computeWpm, computeAccuracy } from './lib/stats'
 
 function App() {
-  const [settings, setSettings] = useState({ mode: 'words', timeSec: 30, wordLanguage: 'english' });
-  const [target, setTarget] = useState(() => getRandomWords(25));
+  type Settings = {
+    mode: 'time' | 'words';
+    timeSec: number;
+    wordLanguage: TextLanguage
+  }
+
+  const [settings, setSettings] = useState<Settings>({
+    mode: 'words',
+    timeSec: 30,
+    wordLanguage: 'english',
+  })
+
+  const [target, setTarget] = useState(() => getRandomText(settings.wordLanguage));
   const [typed, setTyped] = useState('');
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -25,7 +33,7 @@ function App() {
   function restart() {
     setTyped('');
     setStartedAt(null);
-    setTarget(getRandomWords(25));
+    setTarget(getRandomText(settings.wordLanguage));
     inputRef.current?.focus();
   }
 
@@ -46,9 +54,27 @@ function App() {
 
       {settings.mode === 'words' && (
         <div className="mods-container">
-          <button onClick={() => setSettings({ ...settings, wordLanguage: 'english' })} className={`mode ${settings.wordLanguage === 'english' ? 'is-active' : ''}`}>English</button>
-          <button onClick={() => setSettings({ ...settings, wordLanguage: 'russian' })} className={`mode ${settings.wordLanguage === 'russian' ? 'is-active' : ''}`}>Russian</button>
-          <button onClick={() => setSettings({ ...settings, wordLanguage: 'code' })} className={`mode ${settings.wordLanguage === 'code' ? 'is-active' : ''}`}>Code</button>
+          <button 
+            onClick={() => {
+              setSettings({ ...settings, wordLanguage: 'english' })
+              setTarget(getRandomText('english'))
+              setTyped('')
+              setStartedAt(null)
+            }}
+            className={`mode ${settings.wordLanguage === 'english' ? 'is-active' : ''}`}
+            >English
+          </button>
+
+          <button 
+            onClick={() => {
+              setSettings({ ...settings, wordLanguage: 'russian' })
+              setTarget(getRandomText('russian'))
+              setTyped('')
+              setStartedAt(null)
+            }}
+            className={`mode ${settings.wordLanguage === 'russian' ? 'is-active' : ''}`}
+            >Russian
+          </button>
         </div>
       )}
 
