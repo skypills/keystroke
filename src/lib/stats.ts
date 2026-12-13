@@ -7,7 +7,7 @@ export function countCorrect(target: string, typed: string): number {
 }
 
 export function computeWpm(correctChars: number, seconds: number): number {
-  if (seconds === 0) return 0;
+  if (seconds <= 0) return 0;
   const wpm = (correctChars / 5) / (seconds / 60)
   return Math.round(wpm);
 }

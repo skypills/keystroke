@@ -36,70 +36,19 @@ const russian: string[] = [
   'Сначала сфокусируйся на точности нажатий, и высокая скорость придет сама, когда руки запомнят ритм привычных слов.'
 ]
 
-// const code: string[] = [
-//   `const sum = (a: number, b: number): number => a + b;`,
-
-//   `const activeUsers = users.filter(user => user.isActive && user.age >= 18);`,
-
-//   `for (let i = 0; i < items.length; i++) {
-//   total += items[i].price;
-// }`,
-
-//   `interface UserProfile {
-//   id: string;
-//   username: string;
-//   isAdmin?: boolean;
-// }`,
-
-//   `const fetchData = async (url: string) => {
-//   const res = await fetch(url);
-//   return res.json();
-// };`,
-
-//   `const [count, setCount] = useState<number>(0);
-// const increment = () => setCount(prev => prev + 1);`,
-
-//   `const uniqueTags = Array.from(new Set(posts.flatMap(post => post.tags)));`,
-
-//   `try {
-//   const data = JSON.parse(rawInput);
-// } catch (err) {
-//   console.error('Invalid JSON', err);
-// }`,
-
-//   `export const debounce = (fn: Function, ms = 300) => {
-//   let timer: ReturnType<typeof setTimeout>;
-//   return (...args: any[]) => {
-//     clearTimeout(timer);
-//     timer = setTimeout(() => fn(...args), ms);
-//   };
-// };`,
-
-//   `const isPalindrome = (str: string): boolean => {
-//   const clean = str.toLowerCase().replace(/[^a-z0-9]/g, '');
-//   return clean === clean.split('').reverse().join('');
-// };`,
-
-//   `type Status = 'idle' | 'loading' | 'success' | 'error';
-// const currentStatus: Status = 'loading';`,
-
-//   `const grouped = items.reduce((acc, item) => {
-//   acc[item.category] = (acc[item.category] || 0) + 1;
-//   return acc;
-// }, {} as Record<string, number>);`,
-
-//   `document.addEventListener('keydown', (e: KeyboardEvent) => {
-//   if (e.key === 'Escape') closeModal();
-// });`,
-
-//   `const randomHex = () => '#' + Math.floor(Math.random() * 16777215).toString(16);`,
-
-//   `const sleep = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));`
-// ]
-
 const byLang = { english, russian }
 
 export function getRandomText(lang: TextLanguage): string {
   const pool = byLang[lang]
   return pool[Math.floor(Math.random() * pool.length)]
+}
+
+export function getTargetForMode(
+  mode: 'time' | 'words',
+  lang: TextLanguage,
+  timeSec = 30,
+): string {
+  if (mode === 'words') return getRandomText(lang)
+  const repeats = Math.max(2, Math.ceil(timeSec / 8))
+  return Array.from({ length: repeats }, () => getRandomText(lang)).join(' ')
 }

@@ -1,32 +1,33 @@
-# React + TypeScript + Vite
+# keystroke
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A terminal-styled typing trainer. Type a text against the clock and measure your WPM and accuracy.
+React 19 + TypeScript + Vite, no backend.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Three modes: **Time** (15/30/60s), **Words**, **Quote** (loaded from an API with retry)
+- English and Russian word/text pools
+- Live WPM, accuracy and a caret; per-character correct/incorrect highlighting
+- Results screen, personal best, and run history in `localStorage`
+- Hidden input with focus lock, paste blocked
+- Self-hosted JetBrains Mono; accessible focus styles and reduced-motion support
 
-## React Compiler
+## Scripts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Preview the production build |
+| `npm run typecheck` | `tsc -b` |
+| `npm run lint` | Run oxlint |
+| `npm test` | Run unit tests (node:test) |
 
-## Expanding the Oxlint configuration
+## Deploy
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Pushes to `main` build the app and deploy to GitHub Pages via `.github/workflows/deploy.yml`.
+Enable it once in **Settings → Pages → Source: GitHub Actions**.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## Docs
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- Spec: [`docs/SPEC.md`](docs/SPEC.md)
