@@ -106,6 +106,9 @@ Pushing to `main` builds and deploys to GitHub Pages via `.github/workflows/depl
 - Stats page with `react-router` (`HashRouter`, so deep links work on Pages)
 - Mobile virtual-keyboard polish
 
+See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full plan (keystroke cloud: accounts, synced
+history and a leaderboard).
+
 ## License
 
 MIT — see [LICENSE](LICENSE). The bundled **JetBrains Mono** font is licensed under the
