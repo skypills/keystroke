@@ -54,6 +54,10 @@
   cursor: text;
 }
 
+.word {
+  white-space: nowrap;
+}
+
 .char.pending {
   color: var(--text-dim);
 }
